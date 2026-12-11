@@ -9,6 +9,7 @@ import { supabaseAdmin } from "./config/supabase";
 import serviceRoutes from "./routes/services";
 import workerRoutes from "./routes/workers";
 import authRoutes from "./routes/auth";
+import recommendationRoutes from "./routes/recommendations";
 
 const app = express();
 
@@ -62,6 +63,7 @@ app.get("/api/health", async (_req, res) => {
 app.use("/api/services", serviceRoutes);
 app.use("/api/workers", workerRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/recommendations", recommendationRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({

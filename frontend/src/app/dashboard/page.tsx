@@ -159,6 +159,13 @@ function DashboardContent() {
         >
           Become a professional
         </Link>
+
+        <Link
+          href="/recommendations"
+          className="bg-green-800 text-white px-5 py-3 rounded-lg"
+        >
+          AI Recommendations
+        </Link>
       </div>
 
       <h2 className="text-2xl font-bold mb-5">

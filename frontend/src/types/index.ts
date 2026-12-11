@@ -35,6 +35,8 @@ export interface Worker {
   verified: boolean;
   is_demo: boolean;
   match_score?: number;
+  distance_km?: number;
+  cold_start?: boolean;
 }
 
 export interface Booking {
