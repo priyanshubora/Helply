@@ -6,10 +6,6 @@ import { requireAuth } from "../middleware/auth";
 
 const router = Router();
 
-const AI_URL =
-  process.env.AI_SERVICE_URL ||
-  "http://127.0.0.1:8000";
-
 const requestSchema = z.object({
   service_id: z.string().min(1).max(20),
 
@@ -98,8 +94,14 @@ router.post("/", requireAuth, async (req, res) => {
       return;
     }
 
+    const aiServiceUrl = process.env.AI_SERVICE_URL;
+
+    if (!aiServiceUrl) {
+      throw new Error("AI_SERVICE_URL is not configured");
+    }
+
     const response = await fetch(
-      `${AI_URL}/recommend`,
+      new URL("/recommend", aiServiceUrl),
       {
         method: "POST",
 

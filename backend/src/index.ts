@@ -71,7 +71,7 @@ app.use((_req, res) => {
   });
 });
 
-app.listen(PORT, "127.0.0.1", () => {
+app.listen(PORT, () => {
   console.log("==================================");
   console.log("HELPLY BACKEND SERVER");
   console.log("==================================");
