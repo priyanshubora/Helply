@@ -1,0 +1,6 @@
+service_id,service_name,base_price
+S001,Cleaning,250
+S002,Cooking,300
+S003,Plumbing,350
+S004,Electrical Work,400
+S005,Babysitting,300
